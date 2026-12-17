@@ -1,0 +1,31 @@
+# Stereo — Friends Feed prototype
+
+Interactive prototype of Stereo's **Friends Feed** and the flows around it, consolidated from our earlier prototypes and kept one-to-one with the Figma file (*Stereo Design File → FINAL SCREENS*).
+
+## Flows
+
+- **Friends Feed** — locked until you answer today's prompt; header hides on scroll down and returns on scroll up
+- **Daily prompt** — "Today's Stereo" sheet: write your take, pick a song (the take folds to a one-line preview while the song list is open), post, then see "Your response"
+- **Share** — Message, Repost, Copy link, More, with the shared take floating above the sheet
+- **Comments** — threaded replies, likes, composer
+- **Add friends** — search, recommendations, invite link, friend requests
+- **Notifications** — requests, comments, likes, listening-room invites
+
+## Run it
+
+No build step. Open `index.html` in a browser, or serve the folder:
+
+```sh
+npx serve .
+```
+
+The phone keeps its true 402×874 frame and scales to fit the window, so proportions match the Figma screens.
+
+## Files
+
+```
+index.html   markup + icon set
+styles.css   all styling
+app.js       data and interactions
+assets/      avatars, Spotify mark, Stereo wordmark
+```

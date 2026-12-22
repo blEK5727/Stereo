@@ -22,26 +22,29 @@ function onReady() {
     if (pending) navigate(pending);
 
 }
-function showFeed() {
+function hideFrame() {
     frame.style.visibility = 'hidden';
     pending = null;
-
+}
+// the Rooms/Profile prototype hands Feed and Discover back to this page
+function showTab(tab) {
+    hideFrame();
+    window.stereoSetTab?.(tab);
 }
 
 function onMessage(event) {
     if (event.source !== frame.contentWindow) return;
     if (event.data?.type === 'stereo:ready') onReady();
     if (event.data?.type === 'stereo:navigated' && event.data.route === pending) frame.style.visibility = 'visible';
-    if (event.data?.type === 'stereo:feed') showFeed();
-
+    if (event.data?.type === 'stereo:feed') showTab('feed');
+    if (event.data?.type === 'stereo:discover') showTab('discover');
 }
 
 function onTabClick(event) {
-    const target = event.target.closest('[data-toast="Rooms is in another flow"], [data-toast="Profile is in another flow"]');
+    const target = event.target.closest('#tabbar [data-tab="rooms"], #tabbar [data-tab="profile"]');
     if (!target) return;
     event.stopPropagation();
-    navigate(target.dataset.toast.startsWith('Rooms') ? 'rooms' : 'profile');
-
+    navigate(target.dataset.tab);
 }
 
 window.addEventListener('message', onMessage);

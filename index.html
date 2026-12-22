@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Stereo — Feed + Daily Prompt</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Inter:wght@400;500;600;700&family=Lato:wght@400;700&family=Arimo:wght@400;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -46,12 +46,50 @@
       <button class="prompt-line" id="promptLine">What’s the best song of the century? &gt;</button>
     </header>
 
+    <!-- discover tab (Figma "02 · Discover — revised" + "Discover / Search results") -->
+    <section class="discover" id="discover" aria-label="Discover" aria-hidden="true">
+      <h1 class="dc-title">Discover</h1>
+      <div class="dc-search-head">
+        <button class="dc-back press" id="dcBack" aria-label="Back to Discover">‹</button>
+        <h2 class="dc-search-title">Search</h2>
+      </div>
+      <label class="dc-search" for="dcInput">
+        <img src="assets/discover/search.svg" width="19" height="19" alt="" />
+        <input id="dcInput" type="search" placeholder="Search albums, artists or genres" autocomplete="off" enterkeyhint="search" />
+        <button type="button" class="search-clear press" id="dcClear" aria-label="Clear search" hidden><svg class="ph"><use href="#p-x"/></svg></button>
+      </label>
+
+      <div class="dc-scroll" id="dcScroll">
+        <div class="dc-content">
+          <section class="dc-trending">
+            <h3 class="dc-h">Trending responses</h3>
+            <div class="dc-carousel" id="dcCarousel"></div>
+          </section>
+          <header class="dc-public-head">
+            <h3 class="dc-h big">What others are saying</h3>
+            <p>Prompt responses from the Stereo community</p>
+          </header>
+          <div class="dc-cards" id="dcCards"></div>
+          <section class="dc-moods">
+            <h3 class="dc-h">Browse by mood</h3>
+            <div class="dc-chips" id="dcChips" role="radiogroup" aria-label="Mood"></div>
+          </section>
+          <section class="dc-rotation">
+            <h3 class="dc-h">In rotation</h3>
+            <div class="dc-albums" id="dcAlbums"></div>
+          </section>
+        </div>
+      </div>
+
+      <div class="dc-results" id="dcResults" aria-live="polite"></div>
+    </section>
+
     <!-- tab bar -->
     <nav class="tabbar" id="tabbar">
-      <button class="tab active press"><svg><use href="#i-feed"/></svg><span>Feed</span></button>
-      <button class="tab press" data-toast="Discover is in another flow"><svg><use href="#i-discover"/></svg><span>Discover</span></button>
-      <button class="tab press" data-toast="Rooms is in another flow"><svg><use href="#i-rooms"/></svg><span>Rooms</span></button>
-      <button class="tab press" data-toast="Profile is in another flow"><span class="tab-avatar glow-amber"></span><span>Profile</span></button>
+      <button class="tab active press" data-tab="feed"><svg><use href="#i-feed"/></svg><span>Feed</span></button>
+      <button class="tab press" data-tab="discover"><svg><use href="#i-discover"/></svg><span>Discover</span></button>
+      <button class="tab press" data-tab="rooms"><svg><use href="#i-rooms"/></svg><span>Rooms</span></button>
+      <button class="tab press" data-tab="profile"><span class="tab-avatar glow-amber"></span><span>Profile</span></button>
       <div class="home-indicator"></div>
     </nav>
 
@@ -237,6 +275,7 @@
 </svg>
 
 <script src="app.js"></script>
+<script src="discover.js"></script>
 <script src="integration.js"></script>
 </body>
 </html>

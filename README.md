@@ -10,6 +10,7 @@ Interactive prototype of Stereo's **Friends Feed** and the flows around it, cons
 - **Comments** — threaded replies, likes, composer
 - **Add friends** — search, recommendations, invite link, friend requests
 - **Notifications** — requests, comments, likes, listening-room invites
+- **Discover** — trending responses carousel (swipe or drag, snaps per card), public prompt responses with like / comment / share / Spotify, mood chips and "In rotation" albums in one vertical scroll; tap the search well to open Search (title becomes "‹ Search", live results for artists, songs and prompt responses; back or Esc returns)
 
 ## Run it
 
@@ -27,7 +28,8 @@ The phone keeps its true 402×874 frame and scales to fit the window, so proport
 index.html   markup + icon set
 styles.css   all styling
 app.js       data and interactions
-assets/      avatars, Spotify mark, Stereo wordmark
+discover.js  Discover tab + search
+assets/      avatars, Spotify mark, Stereo wordmark; assets/discover/ holds the Discover artwork exported from Figma
 ```
 ## Rooms and Profile integration
 
@@ -36,4 +38,4 @@ Open the same root `index.html` to try the combined prototype. Feed remains the 
 - `integration.js` bridges the tab navigation.
 - `rooms-profile/` contains the isolated Rooms/Profile prototype, its assets, and the embed bridge.
 
-The two prototypes retain separate demo data and state (including different profile identities). Discover is still a placeholder; this is a navigation integration, not a shared backend.
+The two prototypes retain separate demo data and state (including different profile identities). Discover lives in the root page (`discover.js`); the Discover tab inside Rooms/Profile hands back to it. This is a navigation integration, not a shared backend.

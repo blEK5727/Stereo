@@ -42,26 +42,6 @@ discoverPosts.forEach((p) => { p.comments = countThread(p.id); });
 const findFeedPost = findPost;
 findPost = (id) => findFeedPost(id) || discoverPosts.find((p) => p.id === id);
 
-const moods = [{ label: 'All', w: 62 }, { label: 'Late night', w: 88 }, { label: 'In my feels', w: 96 }, { label: 'On repeat', w: 90 }];
-
-const albums = [
-  { title: 'Blonde', artist: 'Frank Ocean', by: 'Maya', art: `
-      <img class="cover-img" src="${A}blonde-artwork.png" alt="">
-      <img src="${A}blonde-olive-label.svg" width="100" height="100" alt="" style="left:94px;top:13px">
-      <img src="${A}blonde-pressing-ring.svg" width="62" height="62" alt="" style="left:115px;top:34px">
-      <img src="${A}blonde-spindle-hole.svg" width="8" height="8" alt="" style="left:142px;top:61px">
-      <span class="a-big" style="left:13px;top:28px;color:#F3F0DA">blond</span>
-      <span class="a-small" style="left:15px;top:66px;color:#F3F0DA">FRANK OCEAN</span>` },
-  { title: 'Low', artist: 'David Bowie', by: 'Jules', art: `
-      <img class="cover-img" src="${A}low-artwork.png" alt="">
-      <span style="inset:0;background:#BD5335"></span>
-      <span style="left:107px;top:0;width:64px;height:113px;background:#A83C29"></span>
-      <img src="${A}low-record.svg" width="96" height="96" alt="" style="left:108px;top:17px">
-      <img src="${A}low-label.svg" width="46" height="46" alt="" style="left:134px;top:43px">
-      <span class="a-big" style="left:13px;top:27px;font-size:32px;line-height:38px;color:#FFF1D5">LOW</span>
-      <span class="a-small" style="left:15px;top:69px;color:#FFF1D5">DAVID BOWIE</span>` },
-];
-
 // search catalogue: artists, songs and prompt responses (tile colours from the Figma result rows)
 const catalog = {
   artists: [
@@ -123,16 +103,8 @@ function cardHTML(p) {
     </div>
   </article>`;
 }
-const chipHTML = (m, i) => `<button class="dc-chip press" role="radio" aria-checked="${i === 0}" style="width:${m.w}px" data-mood="${esc(m.label)}">${esc(m.label)}</button>`;
-const albumHTML = (a) => `<button class="dc-album press" data-album="${esc(a.title)}" aria-label="${esc(a.title)} by ${esc(a.artist)}, shared by ${a.by}">
-    <span class="sleeve">${a.art}</span>
-    <span class="a-title">${esc(a.title)}</span><span class="a-artist">${esc(a.artist)}</span><span class="a-by">Shared by ${a.by}</span>
-  </button>`;
-
 $('#dcCarousel').innerHTML = trending.map(trendHTML).join('');
 $('#dcCards').innerHTML = discoverPosts.map(cardHTML).join('');
-$('#dcChips').innerHTML = moods.map(chipHTML).join('');
-$('#dcAlbums').innerHTML = albums.map(albumHTML).join('');
 
 /* ---------- search ---------- */
 const dc = $('#discover');
@@ -189,14 +161,6 @@ document.addEventListener('keydown', (e) => {
 });
 
 /* ---------- browse interactions ---------- */
-$('#dcChips').addEventListener('click', (e) => {
-  const chip = e.target.closest('.dc-chip'); if (!chip) return;
-  $$('.dc-chip', $('#dcChips')).forEach((x) => x.setAttribute('aria-checked', String(x === chip)));
-});
-$('#dcAlbums').addEventListener('click', (e) => {
-  const a = e.target.closest('[data-album]'); if (a) toast(`Opening ${a.dataset.album}`);
-});
-
 // the trending carousel scrolls with touch / trackpad natively; add mouse drag so it works on a desktop preview too
 (() => {
   const el = $('#dcCarousel');

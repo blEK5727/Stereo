@@ -461,25 +461,6 @@ svg.ph{fill:currentColor;stroke:none}
 .dc-card .listen .sp{position:relative;flex:none;width:16px;height:15px;overflow:hidden}
 .dc-card .listen .sp img{position:absolute;left:4.46%;top:-.1%;width:91.08%;height:100%;max-width:none}
 
-/* mood chips */
-.dc-moods,.dc-rotation{display:flex;flex-direction:column;gap:10px}
-.dc-chips{display:flex;gap:8px}
-.dc-chip{height:36px;border-radius:18px;background:var(--cream);color:var(--red);font:400 12px/15px var(--inter);text-align:center;
-  transition:background 200ms var(--ease),color 200ms var(--ease)}
-.dc-chip[aria-checked="true"]{background:var(--red);color:#fff}
-
-/* in rotation albums */
-.dc-albums{display:flex;gap:14px}
-.dc-album{position:relative;flex:none;width:171px;height:184px;border-radius:13px;overflow:hidden;background:#F4EBE0;text-align:left}
-.dc-album .sleeve{position:absolute;left:0;top:0;width:171px;height:113px;overflow:hidden;background:#E8D8C9}
-.dc-album .sleeve > *{position:absolute;display:block}
-.dc-album .cover-img{inset:0;width:100%;height:100%;object-fit:cover}
-.dc-album .a-big{font:500 28px/33px Roboto,var(--inter);white-space:nowrap}
-.dc-album .a-small{font:500 8px/9px Roboto,var(--inter);white-space:nowrap}
-.dc-album .a-title{position:absolute;left:11px;top:123px;font:500 14px/16px Roboto,var(--inter);color:#261918}
-.dc-album .a-artist{position:absolute;left:11px;top:143px;font:400 11px/13px Roboto,var(--inter);color:#6D5A54}
-.dc-album .a-by{position:absolute;left:11px;top:162px;font:500 11px/13px Roboto,var(--inter);color:#A52927}
-
 /* search results */
 .dc-results{position:absolute;left:0;right:0;top:170px;bottom:0;overflow-y:auto;scrollbar-width:none;padding:26px 24px 28px;
   opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity 240ms var(--ease),transform var(--dur) var(--ease)}

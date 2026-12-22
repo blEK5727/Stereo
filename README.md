@@ -10,7 +10,7 @@ Interactive prototype of Stereo's **Friends Feed** and the flows around it, cons
 - **Comments** — threaded replies, likes, composer
 - **Add friends** — search, recommendations, invite link, friend requests
 - **Notifications** — requests, comments, likes, listening-room invites
-- **Discover** — trending responses carousel (swipe or drag, snaps per card), public prompt responses with like / comment / share / Spotify, mood chips and "In rotation" albums in one vertical scroll; tap the search well to open Search (title becomes "‹ Search", live results for artists, songs and prompt responses; back or Esc returns)
+- **Discover** — trending responses carousel (swipe or drag, snaps per card), public prompt responses with like / comment / share / Spotify in one vertical scroll; tap the search well to open Search (title becomes "‹ Search", live results for artists, songs and prompt responses; back or Esc returns)
 
 ## Run it
 

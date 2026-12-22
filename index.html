@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Stereo — Feed + Daily Prompt</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Inter:wght@400;500;600;700&family=Lato:wght@400;700&family=Arimo:wght@400;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Inter:wght@400;500;600;700&family=Lato:wght@400;700&family=Arimo:wght@400;700&family=Roboto:wght@400;500&family=Roboto+Condensed:wght@400;500&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 <div class="stage">
   <div class="phone-fit" id="phoneFit">
-  <div class="phone" id="phone">
+  <div class="phone ob-on" id="phone">
     <!-- status bar -->
     <div class="statusbar">
       <span class="time">5:43</span>
@@ -116,6 +116,85 @@
       </div>
       <div class="screen-body" id="notifBody"></div>
     </section>
+
+    <!-- onboarding (Figma "Onboarding" 01–07) — runs before the app; ends on the daily prompt -->
+    <div class="ob" id="onboarding" aria-label="Welcome to Stereo">
+      <!-- 01 + 03: same record, the actions swap from "Tune in" to sign in -->
+      <section class="ob-screen ob-welcome cur" data-step="welcome" data-theme="dark">
+        <div class="ob-vinyl" aria-hidden="true">
+          <img class="ob-disc" src="assets/onboarding/vinyl-texture.png" width="532" height="532" alt="" />
+          <img class="ob-s" src="assets/onboarding/s-label.png" width="161" height="161" alt="" />
+        </div>
+        <div class="ob-fade"></div>
+        <img class="ob-wordmark" src="assets/onboarding/wordmark-cream.png" width="131" height="26" alt="Stereo" />
+        <h1 class="ob-hero">You have good music taste.<br />Lets talk about it</h1>
+        <p class="ob-tag">The music you love<br />is meant to be shared</p>
+        <div class="ob-actions ob-tune">
+          <button class="btn-primary wide press ob-btn cream" data-ob="signin">Tune in</button>
+        </div>
+        <div class="ob-actions ob-signin">
+          <button class="btn-primary wide press ob-btn cream" data-ob="basics"><img class="ob-g" src="assets/onboarding/google-g.svg" width="20" height="20" alt="" />Sign in with Google</button>
+          <button class="ob-link press" data-ob="basics">Don’t have an account? Create one now</button>
+        </div>
+      </section>
+
+      <!-- 04 -->
+      <section class="ob-screen ob-step" data-step="basics" data-theme="light" data-progress="1">
+        <form class="ob-body" id="obForm" novalidate autocomplete="off">
+          <div class="ob-head"><h2>The basics.</h2><p>Choose how you’ll show up on Stereo.</p></div>
+          <div class="ob-panel">
+            <label class="ob-field"><span>Name</span><input name="name" placeholder="Your name" autocomplete="name" /></label>
+            <label class="ob-field"><span>Username</span><input name="username" placeholder="@ Choose a username" autocapitalize="off" spellcheck="false" /></label>
+            <label class="ob-field"><span>Password</span><input name="password" type="password" placeholder="Min 8 characters" autocomplete="new-password" /></label>
+            <label class="ob-field"><span>Confirm Password</span><input name="confirm" type="password" placeholder="Re-enter your password" autocomplete="new-password" /></label>
+            <label class="ob-field"><span>Email</span><input name="email" type="email" placeholder="you@email.com" autocomplete="email" /></label>
+            <label class="ob-field"><span>Birthday</span><input name="birthday" type="date" required max="2014-12-31" /></label>
+          </div>
+        </form>
+        <div class="ob-actions"><button class="btn-primary wide press ob-btn" data-ob="listen" data-validate>Continue</button></div>
+      </section>
+
+      <!-- 05 -->
+      <section class="ob-screen ob-step" data-step="listen" data-theme="light" data-progress="2">
+        <div class="ob-body">
+          <div class="ob-head"><h2>Where do you listen?</h2><p>We'll take you here when your friends recommend a song. You can change this anytime.</p></div>
+          <div class="ob-list" role="radiogroup" aria-label="Music service">
+            <button class="ob-card press" role="radio" aria-checked="true" data-service="Spotify"><span class="lead"><img src="assets/onboarding/spotify.svg" width="34" height="34" alt="" /></span><span class="txt"><b>Spotify</b></span><img class="tick" src="assets/onboarding/check.svg" width="20" height="20" alt="" /></button>
+            <button class="ob-card press" role="radio" aria-checked="false" data-service="Apple Music"><span class="lead"><img src="assets/onboarding/apple-music.svg" width="34" height="34" alt="" /></span><span class="txt"><b>Apple Music</b></span><img class="tick" src="assets/onboarding/check.svg" width="20" height="20" alt="" /></button>
+          </div>
+          <p class="ob-note">Tap to change your preference.</p>
+        </div>
+        <div class="ob-actions"><button class="btn-primary wide press ob-btn" data-ob="people">Continue</button></div>
+      </section>
+
+      <!-- 06 -->
+      <section class="ob-screen ob-step" data-step="people" data-theme="dark" data-progress="3">
+        <div class="ob-body">
+          <div class="ob-head"><h2>Find your people.</h2><p>Pick the contacts you want to follow on Stereo.</p></div>
+          <div class="ob-list">
+            <button class="ob-card glass press" id="obSync" aria-pressed="false"><span class="lead icon"><img class="ic-contacts" src="assets/onboarding/contacts.svg" width="18" height="14.3" alt="" /><svg class="ic-done"><use href="#i-check"/></svg></span><span class="txt"><b>Sync my contacts</b><small id="obSyncSub">Match friends already on Stereo</small></span></button>
+            <button class="ob-card glass press" data-ob="room"><span class="lead icon"><span class="x" aria-hidden="true">×</span></span><span class="txt"><b>Not now</b><small>Maybe later</small></span></button>
+          </div>
+        </div>
+        <div class="ob-actions"><button class="btn-primary wide press ob-btn" data-ob="room">Continue</button></div>
+      </section>
+
+      <!-- 07 -->
+      <section class="ob-screen ob-step" data-step="room" data-theme="dark" data-progress="4">
+        <div class="ob-body">
+          <div class="ob-head"><h2>Your first listening room.</h2></div>
+          <div class="ob-rooms" id="obRooms" role="radiogroup" aria-label="Listening room"></div>
+        </div>
+        <div class="ob-actions">
+          <button class="btn-primary wide press ob-btn" data-ob="done" data-dest="room">Explore Listening Rooms</button>
+          <button class="ob-link press" data-ob="done">Explore Stereo</button>
+        </div>
+      </section>
+
+      <!-- shared step chrome: one back button + one progress bar across 04–07 -->
+      <button class="ob-back press" id="obBack" aria-label="Back"><img src="assets/onboarding/back.svg" width="20" height="20" alt="" /></button>
+      <div class="ob-progress" id="obProgress" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    </div>
 
     <!-- overlays -->
     <div class="scrim" id="scrim"></div>
@@ -269,5 +348,6 @@
 <script src="app.js"></script>
 <script src="discover.js"></script>
 <script src="integration.js"></script>
+<script src="onboarding.js"></script>
 </body>
 </html>

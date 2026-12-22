@@ -5,14 +5,22 @@
 const A = 'assets/discover/';
 const spotify = (q) => 'https://open.spotify.com/search/' + encodeURIComponent(q);
 
-// gradient stops per trending card, from the Figma fills (glow top-right + glow bottom-left over #0E0B0C)
-const glow = (hi, mid, low, rgb) =>
-  `radial-gradient(113.76px 45px at 252.8px 0, rgba(${rgb},.22) 0%, rgba(${rgb},0) 70%),` +
-  `radial-gradient(221.2px 87.5px at 63.2px 120px, ${hi} 0%, ${mid} 26%, ${low} 50%, rgba(${rgb},0) 76%), #0E0B0C`;
+// album glow, shared by Discover's trending cards and onboarding's room discs (Figma fills: a faint glow at the top,
+// a bright glow low on the art, over #0E0B0C). `top` / `low` are CSS "size at position" for the two glows.
+const PAL = {
+  red: ['rgb(189,60,69)', 'rgba(154,30,38,.82)', 'rgba(98,22,28,.5)', '154,30,38'],
+  blue: ['rgb(89,131,201)', 'rgba(44,91,168,.82)', 'rgba(32,59,106,.5)', '44,91,168'],
+  green: ['rgb(47,123,91)', 'rgba(20,82,58,.82)', 'rgba(18,54,40,.5)', '20,82,58'],
+  leaf: ['rgb(90,165,101)', 'rgba(47,122,58,.82)', 'rgba(34,78,40,.5)', '47,122,58'],
+};
+const albumGlow = ([hi, mid, low, rgb], top, bottom) =>
+  `radial-gradient(${top}, rgba(${rgb},.22) 0%, rgba(${rgb},0) 70%),` +
+  `radial-gradient(${bottom}, ${hi} 0%, ${mid} 26%, ${low} 50%, rgba(${rgb},0) 76%), #0E0B0C`;
+const glow = (pal) => albumGlow(pal, '113.76px 45px at 252.8px 0', '221.2px 87.5px at 63.2px 120px');
 const trending = [
-  { rank: '01', count: '1.2k', song: 'PINK + WHITE', artist: 'Frank Ocean', bg: glow('rgb(189,60,69)', 'rgba(154,30,38,.82)', 'rgba(98,22,28,.5)', '154,30,38'), rec: 'rotated', hole: false },
-  { rank: '02', count: '1k', song: 'BIRDS OF A FEATHER', artist: 'BILLIE EILISH', bg: glow('rgb(89,131,201)', 'rgba(44,91,168,.82)', 'rgba(32,59,106,.5)', '44,91,168'), rec: 'rotated', hole: true },
-  { rank: '03', count: '742', song: 'GOOD DAYS', artist: 'SZA', bg: glow('rgb(47,123,91)', 'rgba(20,82,58,.82)', 'rgba(18,54,40,.5)', '20,82,58'), rec: 'flat', hole: true },
+  { rank: '01', count: '1.2k', song: 'PINK + WHITE', artist: 'Frank Ocean', bg: glow(PAL.red), rec: 'rotated', hole: false },
+  { rank: '02', count: '1k', song: 'BIRDS OF A FEATHER', artist: 'BILLIE EILISH', bg: glow(PAL.blue), rec: 'rotated', hole: true },
+  { rank: '03', count: '742', song: 'GOOD DAYS', artist: 'SZA', bg: glow(PAL.green), rec: 'flat', hole: true },
 ];
 
 // public prompt responses — ids are prefixed so they never collide with friends' feed posts

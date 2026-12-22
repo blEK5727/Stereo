@@ -1,4 +1,4 @@
 const app = new Stereo.App(document.getElementById('phone'), { start: 'rooms' });
 document.addEventListener('click', event => { const tab = event.target.closest('[data-id="tab.feed"], [data-id="tab.discover"]'); if (tab) { event.stopPropagation(); window.parent.postMessage({ type: tab.dataset.id === 'tab.feed' ? 'stereo:feed' : 'stereo:discover' }, '*'); } }, true);
-window.addEventListener('message', event => { if (event.source === window.parent && event.data?.type === 'stereo:navigate' && ['rooms', 'profile'].includes(event.data.route)) { app.stack = []; app.go(event.data.route, 'none'); window.parent.postMessage({ type: 'stereo:navigated', route: event.data.route }, '*'); } });
+window.addEventListener('message', event => { if (event.source === window.parent && event.data?.type === 'stereo:navigate' && /^(rooms|profile|room\/\w+)$/.test(event.data.route)) { const room = event.data.route.startsWith('room/'); app.stack = room ? ['rooms'] : []; app.go(event.data.route, room ? 'push' : 'none'); window.parent.postMessage({ type: 'stereo:navigated', route: event.data.route }, '*'); } });
 window.parent.postMessage({ type: 'stereo:ready' }, '*');

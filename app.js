@@ -572,5 +572,4 @@ renderSongs();
 setLocked(true);
 window.addEventListener('resize', sizeHeader);
 requestAnimationFrame(sizeHeader);
-// launch: the daily prompt slides up over the locked feed
-setTimeout(() => showSheet('promptSheet'), 600);
+// launch: onboarding.js runs first, then the daily prompt slides up over the locked feed

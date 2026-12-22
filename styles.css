@@ -482,3 +482,114 @@ svg.ph{fill:currentColor;stroke:none}
 .dc-row mark{background:none;color:var(--red)}
 .dc-empty{padding:40px 8px;text-align:center;font:400 14px/20px var(--inter);color:var(--meta)}
 .dc-empty b{display:block;font:600 16px/22px var(--inter);color:var(--ink)}
+
+/* ---------- onboarding — Figma "Onboarding" 01 · 03 · 04 · 05 · 06 · 07 ----------
+   One overlay above the whole app. Shared parts: the button (.btn-primary + .ob-btn), the text link (.ob-link),
+   the step chrome (.ob-back + .ob-progress), the step heading (.ob-head) and the option card (.ob-card). */
+.toast{z-index:130}
+.ob{position:absolute;inset:0;z-index:100;overflow:hidden;background:#0F0506;transition:opacity 420ms var(--ease),visibility 0s 420ms}
+.ob.done{opacity:0;visibility:hidden;pointer-events:none}
+.ob::after{content:"";position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;z-index:6;
+  background:var(--ob-ink);transition:background 300ms var(--ease);pointer-events:none}
+.ob[data-theme="dark"]{--ob-ink:#EFEADE;--ob-sub:#DED1C1;--ob-bar:#F5CCA5;--ob-bar-off:rgba(245,204,165,.28)}
+.ob[data-theme="light"]{--ob-ink:#251D16;--ob-sub:#62564B;--ob-bar:#A2432E;--ob-bar-off:rgba(165,142,126,.44)}
+/* the app's own status bar sits over onboarding, recoloured per screen */
+.phone.ob-on .statusbar{z-index:110;background:transparent;color:var(--ob-status,#EFEADE);transition:color 300ms var(--ease)}
+
+.ob-screen{position:absolute;inset:0;transform:translateX(100%);visibility:hidden;
+  transition:transform var(--dur) var(--ease),opacity var(--dur) var(--ease),visibility 0s var(--dur)}
+.ob-screen.cur{transform:none;visibility:visible;transition:transform var(--dur) var(--ease),opacity var(--dur) var(--ease)}
+.ob-screen.past{transform:translateX(-30%);opacity:0}
+.ob.instant .ob-screen{transition:none}
+
+/* 01 + 03 — welcome: the record spins, its S label stays still */
+.ob-welcome{background:radial-gradient(236.47px 336.15px at 321.6px 302.54px,#78090B 0%,#491111 65.385%,#330B10 100%)}
+.ob-vinyl{position:absolute;left:43px;top:245px;width:532px;height:532px;overflow:hidden}
+.ob-disc{position:absolute;inset:0;width:532px;height:532px;animation:ob-spin 9s linear infinite}
+.ob-s{position:absolute;left:185.5px;top:185.5px;width:161px;height:161px;border-radius:50%;object-fit:cover}
+@keyframes ob-spin{to{transform:rotate(360deg)}}
+.ob-fade{position:absolute;left:0;top:432px;width:402px;height:442px;opacity:.88;
+  background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.08) 20%,rgba(0,0,0,.59) 52%,rgba(0,0,0,.91) 72%,#000 100%)}
+.ob-wordmark{position:absolute;left:29px;top:78px;width:131px;height:26px;object-fit:contain}
+.ob-hero{position:absolute;left:29px;top:127px;width:360px;font:600 40px/45px Archivo,var(--inter);color:#FFF0DD;opacity:.8}
+.ob-tag{position:absolute;left:48px;top:675px;width:360px;font:600 24px/30px Archivo,var(--inter);color:#FFF0DD;opacity:.8}
+
+/* actions: one slot at the bottom of every screen — the button, then an optional link */
+.ob-actions{position:absolute;left:24px;top:757px;width:354px;display:flex;flex-direction:column;align-items:center;gap:10px;
+  transition:opacity 260ms var(--ease),transform var(--dur) var(--ease)}
+.ob-btn{position:relative;height:52px;border-radius:26px;font:500 15.5px/1.2 var(--helv);color:#fff}
+.ob-btn.cream{background:var(--cream);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(32,33,30,.08)}
+.ob-g{position:absolute;left:14px;top:16px}
+.ob-link{font:400 15px/18px "Roboto Condensed",var(--inter);color:#F1EADB;text-decoration:underline;text-underline-offset:2px}
+.ob-welcome .ob-signin{opacity:0;transform:translateY(14px);pointer-events:none}
+.ob-welcome.signin .ob-tune{opacity:0;transform:translateY(-14px);pointer-events:none}
+.ob-welcome.signin .ob-signin{opacity:1;transform:none;pointer-events:auto}
+
+/* 04–07 — step screens. Backgrounds are built in onboarding.js from one "soft glow" recipe */
+.ob-body{position:absolute;left:24px;top:148.74px;width:354px}
+.ob-head h2{font:600 38px/43px Inter,var(--inter);color:var(--ob-ink)}
+.ob-head p,.ob-label{margin-top:8px;font:400 16.366px/21.481px Roboto,var(--inter);color:var(--ob-sub)}
+.ob-head + *{margin-top:24px}
+.ob-back{position:absolute;left:25px;top:66px;z-index:5;width:44px;height:44px;border-radius:22px;display:grid;place-items:center;
+  background:var(--raised);box-shadow:inset 0 0 0 1px rgba(32,33,30,.08);opacity:0;pointer-events:none;transition:opacity 260ms var(--ease)}
+.ob-progress{position:absolute;left:137px;top:86.17px;z-index:5;display:flex;gap:6.4px;opacity:0;transition:opacity 260ms var(--ease)}
+.ob-progress i{width:26.6px;height:3.69px;border-radius:3.07px;background:var(--ob-bar-off);transition:background 300ms var(--ease)}
+.ob-progress i.on{background:var(--ob-bar)}
+.ob.stepping .ob-back{opacity:1;pointer-events:auto}
+.ob.stepping .ob-progress{opacity:1}
+
+/* 04 — the basics */
+.ob-panel{display:flex;flex-direction:column;gap:3px;padding:13px 15px;border-radius:20px;background:rgba(255,246,228,.22);box-shadow:inset 0 0 0 1px rgba(255,246,228,.67)}
+.ob-field{display:flex;flex-direction:column;gap:5px;height:65px}
+.ob-field span{font:500 13px/15px Roboto,var(--inter);color:#29231D}
+.ob-field input{width:100%;height:40px;padding:0 12px;border-radius:11px;border:1px solid rgba(109,76,54,.16);background:rgba(250,245,235,.8);outline:none;
+  font:400 15px/18px Roboto,var(--inter);color:#251D16;transition:border-color 200ms,box-shadow 200ms}
+.ob-field input::placeholder{color:#584B43}
+.ob-field input:focus{border-color:rgba(101,15,20,.45);box-shadow:0 0 0 3px rgba(101,15,20,.08)}
+.ob-field input[type="date"]:invalid:not(:focus){color:transparent}
+.ob-field input[type="date"]::-webkit-calendar-picker-indicator{opacity:.45;cursor:pointer}
+.ob-field.bad input{border-color:var(--red);box-shadow:0 0 0 3px rgba(101,15,20,.12)}
+
+/* option card — the music services (05), contact choices (06) and rooms (07) are one component */
+.ob-list,.ob-rooms{display:flex;flex-direction:column;gap:14px}
+.ob-card{width:354px;min-height:60px;display:flex;align-items:center;gap:14px;padding:0 16px 0 14px;border-radius:20px;text-align:left;
+  background:var(--raised);color:var(--ink);box-shadow:0 4px 7px rgba(0,0,0,.05);transition:box-shadow 200ms var(--ease),background 200ms var(--ease)}
+.ob-card .lead{flex:none;width:44px;height:44px;display:grid;place-items:center}
+.ob-card .lead.icon{border-radius:50%;background:url('assets/onboarding/icon-bg.svg') center/44px 44px}
+.ob-card .txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.ob-card b{font:500 17px/20px Roboto,var(--inter);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ob-card small{font:400 14px/17px Roboto,var(--inter);color:var(--meta);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ob-card .tick{flex:none;opacity:0;transform:scale(.6);transition:opacity 200ms var(--ease),transform 260ms var(--ease)}
+.ob-card[aria-checked="true"] .tick{opacity:1;transform:none}
+.ob-card.tall{min-height:84px}
+.ob-card.glass{min-height:84px;background:rgba(247,198,174,.14);color:#F8EFE2;box-shadow:inset 0 0 0 1px rgba(248,213,192,.3)}
+.ob-card.glass small{color:#F4DFCF}
+.ob-card.glass[aria-pressed="true"]{background:rgba(247,198,174,.26)}
+.ob-card .x{font:400 26px/1 Roboto,var(--inter);color:#F8EFE2}
+.ob-card .ic-done{display:none;width:20px;height:20px;color:#F8EFE2;stroke-width:2.4}
+.ob-card[aria-pressed="true"] .ic-done{display:block}
+.ob-card[aria-pressed="true"] .ic-contacts{display:none}
+.ob-card.room[aria-checked="true"]{box-shadow:0 4px 7px rgba(0,0,0,.05),inset 0 0 0 1.5px var(--red)}
+.ob-note{margin-top:24px;font:400 14px/17px Roboto,var(--inter);color:#666}
+.ob-rooms .ob-label{margin:0}
+.ob-rooms .ob-label + .ob-card{margin-top:-2px}
+.ob-rooms .ob-card + .ob-label{margin-top:10px}
+
+/* room disc: album glow + grain + a spinning record, faces, live count */
+.ob-card .disc{position:relative;flex:none;width:50px;height:50px;border-radius:50%;overflow:hidden;box-shadow:0 4.38px 8.76px -3.5px rgba(48,40,32,.33)}
+.ob-card .disc::before{content:"";position:absolute;inset:0;background:url('assets/discover/grain.png') 0 0/157.6px 157.6px;mix-blend-mode:overlay;opacity:.32}
+.ob-card .disc .rec{position:absolute;left:5.7px;top:5.7px;width:38.55px;height:38.55px;filter:drop-shadow(0 1.75px 1.75px rgba(0,0,0,.4));animation:ob-rec 6s linear infinite}
+.ob-card .disc .rec img{position:absolute;left:-8.33%;top:-.83%;width:110%;height:110%;max-width:none}
+@keyframes ob-rec{from{transform:rotate(-23deg)}to{transform:rotate(337deg)}}
+.ob-card .faces{display:flex;height:19.27px;margin-top:1px}
+.ob-card .faces span{position:relative;width:19.27px;height:19.27px;margin-right:-5.25px}
+.ob-card .faces img{position:absolute;inset:-9.09%;width:118.18%;height:118.18%;max-width:none}
+.ob-card .live{flex:none;display:flex;align-items:center;justify-content:center;gap:4.38px;width:49px;height:21px;border-radius:10.5px;background:rgba(32,33,30,.06);
+  font:700 11.38px/14px Arimo,var(--helv);color:var(--ink)}
+.ob-card .lv{display:flex;align-items:flex-end;gap:1.75px;height:9.63px}
+.ob-card .lv i{width:2.1px;border-radius:1.05px;background:var(--red);animation:ob-lv 1.1s ease-in-out infinite alternate}
+.ob-card .lv i:nth-child(1){height:4.38px}
+.ob-card .lv i:nth-child(2){height:8.76px;animation-delay:-.4s}
+.ob-card .lv i:nth-child(3){height:6.13px;animation-delay:-.8s}
+@keyframes ob-lv{from{transform:scaleY(.45)}to{transform:scaleY(1)}}
+.ob-card .lv i{transform-origin:bottom}

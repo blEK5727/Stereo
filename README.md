@@ -4,7 +4,7 @@ Interactive prototype of Stereo's **Friends Feed** and the flows around it, cons
 
 ## Flows
 
-- **Onboarding** — runs first on every load: spinning-record welcome → sign in (Google or create account) → the basics (real fields with light validation) → where you listen (Spotify / Apple Music) → find your people (sync contacts or not now) → your first listening room. It ends on the daily prompt; "Explore Listening Rooms" then opens the room you picked (or the Rooms tab)
+- **Onboarding** — runs first on every load: spinning-record welcome → sign in (Google or create account) → the basics (real fields with light validation) → where you listen (Spotify / Apple Music) → find your people (sync contacts or not now) → your first listening room (pick one; Afterparty is preselected). It ends on the daily prompt; "Join Listening Room" then opens the room you picked
 - **Friends Feed** — locked until you answer today's prompt; header hides on scroll down and returns on scroll up
 - **Daily prompt** — "Today's Stereo" sheet: write your take, pick a song (the take folds to a one-line preview while the song list is open), post, then see "Your response"
 - **Share** — Message, Repost, Copy link, More, with the shared take floating above the sheet

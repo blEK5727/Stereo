@@ -6,7 +6,7 @@ const ob = $('#onboarding');
 const phoneEl = $('#phone');
 const STEPS = ['welcome', 'basics', 'listen', 'people', 'room'];
 const screenOf = (step) => $(`.ob-screen[data-step="${step}"]`, ob);
-const obState = { step: 'welcome', service: 'Spotify', synced: false, room: null, dest: null };
+const obState = { step: 'welcome', service: 'Spotify', synced: false, room: 'after', dest: null };
 
 /* ---------- backgrounds: every step screen is two soft glows over a base colour (Figma "Screen gradient") ---------- */
 // the Figma stops always fall off the same way: alpha × [1, .915, .691, .404, .128, 0] at [0, 22, 45, 65, 84, 100]%
@@ -24,24 +24,25 @@ Object.entries(BG).forEach(([step, layers]) => { screenOf(step).style.background
 /* ---------- 07 rooms — the same rooms (and keys) as the Rooms prototype, so a pick opens the real room ---------- */
 const F = 'assets/onboarding/';
 const obRooms = [
-  { key: 'after', group: 'Recommended', title: 'Afterparty', artist: 'Charli xcx', pal: PAL.leaf, live: 902, faces: ['anisa', 'theo', 'soojin'] },
-  { key: 'hmhas', group: 'Others', title: 'Hit Me Hard and Soft', artist: 'Billie Eilish', pal: PAL.blue, live: 611, faces: ['soojin', 'theo'] },
-  { key: 'velvet', group: 'Others', title: 'Velvet Static', artist: 'Mitski', pal: PAL.blue, live: 377, faces: ['soojin'] },
+  { key: 'after', group: 'Recommended', title: 'Afterparty', artist: 'Charli xcx', pal: PAL.leaf, faces: ['anisa', 'theo', 'soojin'] },
+  { key: 'hmhas', group: 'Others', title: 'Hit Me Hard and Soft', artist: 'Billie Eilish', pal: PAL.blue, faces: ['soojin', 'theo'] },
+  { key: 'velvet', group: 'Others', title: 'Velvet Static', artist: 'Mitski', pal: PAL.blue, faces: ['soojin'] },
 ];
 const discBg = (pal) => albumGlow(pal, '18.29px 18.29px at 50% 0', '45.71px 45.71px at 50% 100%');
 $('#obRooms').innerHTML = obRooms.map((r, i) =>
   (i === 0 || obRooms[i - 1].group !== r.group ? `<p class="ob-label">${r.group}</p>` : '') +
-  `<button class="ob-card tall room press" role="radio" aria-checked="false" data-room="${r.key}">
+  `<button class="ob-card tall room press" role="radio" aria-checked="${r.key === obState.room}" data-room="${r.key}">
     <span class="disc" style="background:${discBg(r.pal)}"><span class="rec"><img src="assets/discover/vinyl.png" alt=""></span></span>
     <span class="txt"><b>${esc(r.title)}</b><small>${esc(r.artist)}</small>
       <span class="faces">${r.faces.map((f) => `<span><img src="${F}${f}.png" alt=""></span>`).join('')}</span></span>
-    <span class="live" aria-label="${r.live} listening"><span class="lv"><i></i><i></i><i></i></span>${r.live}</span>
+    <img class="tick" src="${F}check.svg" width="20" height="20" alt="">
   </button>`).join('');
 
 /* ---------- navigation ---------- */
 function setTheme(step) {
   const theme = screenOf(step).dataset.theme;
   ob.dataset.theme = theme;
+  ob.dataset.at = step;
   phoneEl.style.setProperty('--ob-status', theme === 'light' ? '#251D16' : '#EFEADE');
 }
 function obGo(step) {
@@ -102,17 +103,12 @@ form.addEventListener('submit', (e) => e.preventDefault());
 
 /* ---------- clicks ---------- */
 ob.addEventListener('click', (e) => {
-  const service = e.target.closest('[data-service]');
-  if (service) {
-    obState.service = service.dataset.service;
-    $$('[data-service]', ob).forEach((b) => b.setAttribute('aria-checked', String(b === service)));
-    return;
-  }
-  const room = e.target.closest('[data-room]');
-  if (room) {
-    const on = room.getAttribute('aria-checked') !== 'true';
-    $$('[data-room]', ob).forEach((b) => b.setAttribute('aria-checked', String(on && b === room)));
-    obState.room = on ? room.dataset.room : null;
+  // music services (05) and rooms (07) are the same single-choice list: tapping one moves the check to it
+  const pick = e.target.closest('[data-service], [data-room]');
+  if (pick) {
+    const key = pick.dataset.service ? 'service' : 'room';
+    obState[key] = pick.dataset[key];
+    $$(`[data-${key}]`, ob).forEach((b) => b.setAttribute('aria-checked', String(b === pick)));
     return;
   }
   if (e.target.closest('#obSync')) {
@@ -134,13 +130,13 @@ document.addEventListener('keydown', (e) => {
 
 /* ---------- finish: daily prompt first, then (if asked) the chosen listening room ---------- */
 function finishOnboarding(toRoom) {
-  obState.dest = toRoom ? (obState.room ? 'room/' + obState.room : 'rooms') : null;
+  obState.dest = toRoom ? 'room/' + obState.room : null;
   ob.classList.add('done'); ob.setAttribute('aria-hidden', 'true');
   phoneEl.classList.remove('ob-on');
   document.activeElement?.blur();
   setTimeout(() => showSheet('promptSheet'), 450);
 }
-// once the prompt (or the "Your response" sheet after posting) is put away, carry on to the listening room
+// once the prompt (or the "Your response" sheet after posting) is put away, carry on to the room they joined
 const hideSheetBeforeOnboarding = hideSheet;
 hideSheet = (id = openSheet, swapping = false) => {
   hideSheetBeforeOnboarding(id, swapping);

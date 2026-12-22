@@ -1,0 +1,4 @@
+const app = new Stereo.App(document.getElementById('phone'), { start: 'rooms' });
+document.addEventListener('click', event => { if (event.target.closest('[data-id="tab.feed"]')) { event.stopPropagation(); window.parent.postMessage({ type: 'stereo:feed' }, '*'); } }, true);
+window.addEventListener('message', event => { if (event.source === window.parent && event.data?.type === 'stereo:navigate' && ['rooms', 'profile'].includes(event.data.route)) { app.stack = []; app.go(event.data.route, 'none'); window.parent.postMessage({ type: 'stereo:navigated', route: event.data.route }, '*'); } });
+window.parent.postMessage({ type: 'stereo:ready' }, '*');

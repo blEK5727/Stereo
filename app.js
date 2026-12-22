@@ -206,7 +206,7 @@ $('#songList').addEventListener('click', (e) => {
 postBtn.addEventListener('click', () => {
   if (postBtn.disabled) return;
   state.myPost = {
-    id: 'me', name: 'You', glow: 'glow-amber', time: 'now',
+    id: 'me', name: 'You', photo: 'rooms-profile/img/you.jpg', time: 'now',
     song: state.pickedSong.song, artist: state.pickedSong.artist, summary: '',
     body: take.value.trim(), likes: 0, liked: false, comments: 0, shares: 0,
   };
@@ -259,7 +259,7 @@ const people = {
   jordan: { name: 'Jordan Lee', color: '#6B947A' }, eli: { name: 'Eli Brooks', color: '#5475A3' },
   nora: { name: 'Nora Patel', glow: 'glow-blue' }, sam: { name: 'Sam Rivera', color: '#6B8F78' },
   dev: { name: 'Dev Malhotra', color: '#A38C61' }, priya: { name: 'Priya Shah', color: '#54739E' },
-  me: { name: 'You', glow: 'glow-amber' },
+  me: { name: 'You', photo: 'rooms-profile/img/you.jpg' },
 };
 Object.values(people).forEach((x) => { x.initial = x.name[0]; });
 let cid = 0;

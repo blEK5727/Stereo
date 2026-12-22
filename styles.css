@@ -110,7 +110,7 @@ svg.ph{fill:currentColor;stroke:none}
 .tab{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--meta);font:400 11.5px var(--helv);height:41px}
 .tab svg{stroke-width:1.9}
 .tab.active{color:var(--red);font-weight:700}
-.tab-avatar{width:24px;height:24px;border-radius:50%}
+.tab-avatar{width:24px;height:24px;border-radius:50%;background:url('rooms-profile/img/you.jpg') center/cover}
 .home-indicator{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:var(--ink)}
 
 /* overlays */
@@ -379,3 +379,11 @@ svg.ph{fill:currentColor;stroke:none}
   box-shadow:0 6px 16px rgba(0,0,0,.18);opacity:0;transform:translate(-50%,-16px);transition:opacity 260ms var(--ease),transform 260ms var(--ease);pointer-events:none;white-space:nowrap}
 .toast svg{width:14px;height:14px;stroke-width:3}
 .toast.show{opacity:1;transform:translate(-50%,0)}
+/* Match the Rooms/Profile status treatment. */
+.statusbar{height:54px;padding:0 30px 0 44px;z-index:70;font:600 16px -apple-system,'SF Pro Text',sans-serif;color:#000;pointer-events:none}
+.statusbar .ic{display:flex;gap:6px;align-items:center}
+.statusbar .island{top:11px;left:139px;transform:none;width:124px;height:36px;border-radius:18px;background:#000;z-index:90;pointer-events:none}
+.statusbar{z-index:30}
+.statusbar .ic svg:nth-child(1),.statusbar .ic svg:nth-child(2){width:18px;height:12px}
+.statusbar .ic svg:nth-child(3){width:27px;height:13px}
+.statusbar .ic svg{fill:currentColor;stroke:none}

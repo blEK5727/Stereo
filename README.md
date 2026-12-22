@@ -29,3 +29,11 @@ styles.css   all styling
 app.js       data and interactions
 assets/      avatars, Spotify mark, Stereo wordmark
 ```
+## Rooms and Profile integration
+
+Open the same root `index.html` to try the combined prototype. Feed remains the original prototype; its Rooms and Profile tabs open the local Rooms/Profile flow in the same phone frame. The Feed tab returns to the preserved Feed.
+
+- `integration.js` bridges the tab navigation.
+- `rooms-profile/` contains the isolated Rooms/Profile prototype, its assets, and the embed bridge.
+
+The two prototypes retain separate demo data and state (including different profile identities). Discover is still a placeholder; this is a navigation integration, not a shared backend.

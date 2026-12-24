@@ -848,3 +848,6 @@ html[data-font="inter"] { --f: 'Inter', system-ui, sans-serif; --fd: 'Inter', sy
 .osheet.more .mnote { margin: 12px 4px 0; font-size: 13px; line-height: 1.45; color: var(--meta); }
 /* the round buttons beside the mark share its center line */
 .v-room .bar > .round, .v-lobby .bar > .round, .v-prof .bar > .round, .v-set .head > .round, .v-room .bar > .stat { translate: 0 -10.5px; }
+
+/* Listening Rooms title on the same baseline as Today and Discover (y 129) */
+.v-rooms .top { gap: 14px; }

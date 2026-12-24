@@ -4,14 +4,14 @@ Interactive prototype of Stereo's **Friends Feed** and the flows around it, cons
 
 ## Flows
 
-- **Onboarding** — runs first on every load: spinning-record welcome → sign in (Google or create account) → the basics (real fields with light validation) → where you listen (Spotify / Apple Music) → find your people (sync contacts or not now) → your first listening room (pick one; Afterparty is preselected). It ends on the daily prompt; "Join Listening Room" then opens the room you picked
+- **Onboarding** — runs first on every load: spinning-record welcome → sign in (Google or create account) → the basics (real fields with light validation) → where you listen (Spotify / Apple Music) → find your people (sync contacts) → your first listening room (pick one; Afterparty is preselected). It ends on the daily prompt; "Join Listening Room" then opens the room you picked
 - **Friends Feed** — locked until you answer today's prompt; header hides on scroll down and returns on scroll up
 - **Daily prompt** — "Today's Stereo" sheet: write your take, pick a song (the take folds to a one-line preview while the song list is open), post, then see "Your response"
 - **Share** — Message, Repost, Copy link, More, with the shared take floating above the sheet
 - **Comments** — threaded replies, likes, composer
 - **Add friends** — search, recommendations, invite link, friend requests
 - **Notifications** — requests, comments, likes, listening-room invites
-- **Discover** — trending responses carousel (swipe or drag, snaps per card), public prompt responses with like / comment / share / Spotify in one vertical scroll; tap the search well to open Search (title becomes "‹ Search", live results for artists, songs and prompt responses; back or Esc returns)
+- **Discover** — trending responses carousel (swipe or drag, snaps per card), public prompt responses with like / comment / share / Spotify in one vertical scroll; tap the search well to open Search (the field rises to the top with a back button, same as Add friends; live results for artists, songs and prompt responses; back or Esc returns)
 
 ## Run it
 

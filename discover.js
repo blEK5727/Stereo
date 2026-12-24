@@ -145,6 +145,7 @@ function renderResults() {
 function openSearch() {
   if (dc.classList.contains('searching')) return;
   dc.classList.add('searching');
+  $('#dcBack').tabIndex = 0;
   dcInput.placeholder = PH_SEARCH;
   renderResults();
   $('#dcResults').scrollTop = 0;
@@ -152,6 +153,7 @@ function openSearch() {
 function closeSearch() {
   if (!dc.classList.contains('searching')) return;
   dc.classList.remove('searching');
+  $('#dcBack').tabIndex = -1;
   dcInput.value = ''; dcInput.blur();
   dcInput.placeholder = PH_BROWSE;
   $('#dcClear').hidden = true;

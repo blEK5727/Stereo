@@ -479,6 +479,8 @@ html[data-font="inter"] { --f: 'Inter', system-ui, sans-serif; --fd: 'Inter', sy
 .screen { font-family: var(--f); }
 .title, .v-set .title { font-family: var(--fd); text-transform: var(--tt); font-weight: var(--tw); font-stretch: var(--wx); letter-spacing: -.01em; }
 .v-rooms .title { font-size: 27px; }
+/* the page title matches the Feed's "Today" and Discover's title: Trebuchet bold 40, sentence case */
+.v-rooms .title { font: 700 40px/29.7px var(--fv); text-transform: none; font-stretch: normal; letter-spacing: -.5px; }
 .v-lobby .name { font-family: var(--fd); text-transform: var(--tt); font-weight: var(--tw); font-stretch: var(--wx); letter-spacing: 0; }
 .sec h2, .shead h2, .ohead h2, .v-rooms .who .name, .np .track, .pcard .nm, .phead .nm, .livecard b, .ptabs button.on { font-family: var(--fd); font-weight: var(--hw); letter-spacing: -.01em; }
 .v-rooms .who .name { font-weight: var(--tw); }

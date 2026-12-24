@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Stereo — Feed + Daily Prompt</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Inter:wght@400;500;600;700&family=Lato:wght@400;700&family=Arimo:wght@400;700&family=Roboto:wght@400;500&family=Roboto+Condensed:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=Inter:wght@400;500;600;700&family=Arimo:wght@400;700&family=Roboto:wght@400;500&family=Roboto+Condensed:wght@400;500&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -48,16 +48,17 @@
 
     <!-- discover tab (Figma "02 · Discover — revised" + "Discover / Search results") -->
     <section class="discover" id="discover" aria-label="Discover" aria-hidden="true">
-      <h1 class="dc-title">Discover</h1>
-      <div class="dc-search-head">
-        <button class="dc-back press" id="dcBack" aria-label="Back to Discover">‹</button>
-        <h2 class="dc-search-title">Search</h2>
+      <img class="wordmark dc-wordmark" src="assets/stereo-logo.png" alt="Stereo" />
+      <h1 class="display dc-title">Discover</h1>
+      <!-- the search row is the Add friends one (back button + search field); the back button only shows while searching -->
+      <div class="screen-top dc-top">
+        <button class="back-btn press" id="dcBack" aria-label="Back to Discover" tabindex="-1"><svg><use href="#i-back"/></svg></button>
+        <label class="search-field dc-search" for="dcInput">
+          <svg><use href="#i-search"/></svg>
+          <input id="dcInput" type="search" placeholder="Search albums, artists or genres" autocomplete="off" enterkeyhint="search" />
+          <button type="button" class="search-clear press" id="dcClear" aria-label="Clear search" hidden><svg class="ph"><use href="#p-x"/></svg></button>
+        </label>
       </div>
-      <label class="dc-search" for="dcInput">
-        <img src="assets/discover/search.svg" width="19" height="19" alt="" />
-        <input id="dcInput" type="search" placeholder="Search albums, artists or genres" autocomplete="off" enterkeyhint="search" />
-        <button type="button" class="search-clear press" id="dcClear" aria-label="Clear search" hidden><svg class="ph"><use href="#p-x"/></svg></button>
-      </label>
 
       <div class="dc-scroll" id="dcScroll">
         <div class="dc-content">
@@ -173,7 +174,6 @@
           <div class="ob-head"><h2>Find your people.</h2><p>Pick the contacts you want to follow on Stereo.</p></div>
           <div class="ob-list">
             <button class="ob-card glass press" id="obSync" aria-pressed="false"><span class="lead icon"><img class="ic-contacts" src="assets/onboarding/contacts.svg" width="18" height="14.3" alt="" /><svg class="ic-done"><use href="#i-check"/></svg></span><span class="txt"><b>Sync my contacts</b><small id="obSyncSub">Match friends already on Stereo</small></span></button>
-            <button class="ob-card glass press" data-ob="room"><span class="lead icon"><span class="x" aria-hidden="true">×</span></span><span class="txt"><b>Not now</b><small>Maybe later</small></span></button>
           </div>
         </div>
         <div class="ob-actions"><button class="btn-primary wide press ob-btn" data-ob="room">Continue</button></div>

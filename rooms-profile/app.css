@@ -316,7 +316,7 @@ button:focus-visible { outline: 2px solid #F06A70; outline-offset: 2px; }
 /* ═══ Profile and friend: a cream page that scrolls, led by a dark profile card ═══ */
 .v-prof .page { position: absolute; inset: 0; padding: 54px 0 120px; }
 .v-prof .bar { display: flex; align-items: center; justify-content: space-between; padding: 6px var(--edge) 0; min-height: 50px; }
-.v-prof .bar .logo { height: 22px; }
+.v-prof .bar .logo { height: auto; }
 .pcard { position: relative; margin: 18px var(--edge) 0; padding: 24px 24px 26px; border-radius: 28px; overflow: hidden; isolation: isolate; color: #fff; }
 .pcard .grain { --gx: 92%; --gy: 100%; --gs: 82%; }
 .pcard .rec { width: 132px; height: 132px; right: -50px; top: -50px; z-index: 1; }

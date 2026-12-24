@@ -851,3 +851,9 @@ html[data-font="inter"] { --f: 'Inter', system-ui, sans-serif; --fd: 'Inter', sy
 
 /* Listening Rooms title on the same baseline as Today and Discover (y 129) */
 .v-rooms .top { gap: 14px; }
+/* everything under the title follows it up 30px: live count, dots, featured record, its caption, and the sheet */
+.v-rooms .stagechip { top: 166px; }
+.v-rooms .dots { top: 174.5px; }
+.v-rooms .spotin { inset: -38px 0 38px; }
+.v-rooms .who { bottom: 78px; }
+.v-rooms .sheet { top: 478px; }

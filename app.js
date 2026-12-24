@@ -13,7 +13,7 @@ const posts = [
     summary: 'is the best song of the century',
     body: 'Nothing else sounds like it. The bass is warm, the falsetto is unhinged, and somehow it still feels brand new every single time it comes on at night.',
     likes: 12, liked: true, comments: 3, shares: 3 },
-  { id: 'ari', name: 'Ari Moreno', glow: 'glow-red', time: '5h', song: 'Birds of a Feather', artist: 'Billie Eilish',
+  { id: 'harriet', name: 'Harriet Cole', glow: 'glow-red', time: '5h', song: 'Birds of a Feather', artist: 'Billie Eilish',
     summary: 'is the best song of the century',
     body: 'My mom, my roommate, and I all know every word. Simple on paper, impossible to skip, and somehow it never gets old.',
     likes: 12, liked: true, comments: 3, shares: 3 },
@@ -255,7 +255,7 @@ $$('[data-toast]').forEach((b) => b.addEventListener('click', () => toast(b.data
 // threads per post — Maya's mirrors the Figma comments screens
 const people = {
   jules: { name: 'Jules Park', color: '#54739E' }, maya: { name: 'Maya Chen', photo: 'assets/maya.png' },
-  ari: { name: 'Ari Moreno', glow: 'glow-red' }, riley: { name: 'Riley Tran', glow: 'glow-green' },
+  harriet: { name: 'Harriet Cole', glow: 'glow-red' }, riley: { name: 'Riley Tran', glow: 'glow-green' },
   jordan: { name: 'Jordan Lee', photo: 'assets/jordan.png' }, eli: { name: 'Eli Park', glow: 'glow-blue' },
   nora: { name: 'Nora Patel', glow: 'glow-blue' }, sam: { name: 'Sam Rivera', color: '#6B8F78' },
   dev: { name: 'Dev Malhotra', color: '#A38C61' }, priya: { name: 'Priya Shah', color: '#54739E' },
@@ -267,16 +267,16 @@ const c = (who, time, text, likes, replies = [], liked = false) => ({ id: 'c' + 
 const threads = {
   maya: [
     c('jules', '1h', 'the Beyoncé backing vocal point is so real', 4, [c('maya', '45m', 'right?? you only catch it on the third listen', 2)]),
-    c('ari', '32m', 'counterpoint: Nights. the beat switch alone.', 7),
+    c('harriet', '32m', 'counterpoint: Nights. the beat switch alone.', 7),
     c('riley', '10m', 'adding this to my rotation rn', 1),
   ],
   jordan: [
     c('eli', '2h', 'that outro at 2am hits different', 5, [c('jordan', '1h', 'that’s the only correct time to listen', 3)]),
     c('sam', '40m', 'this was my whole summer in 2021', 2),
   ],
-  ari: [
+  harriet: [
     c('nora', '3h', 'my mom knows every word too lol', 6),
-    c('maya', '2h', 'impossible to skip is so accurate', 3, [c('ari', '1h', 'it’s a lifestyle', 4)]),
+    c('maya', '2h', 'impossible to skip is so accurate', 3, [c('harriet', '1h', 'it’s a lifestyle', 4)]),
   ],
   eli: [
     c('priya', '4h', 'the layered goodbye part ruins me every time', 8),
@@ -443,7 +443,7 @@ $$('[data-back]').forEach((b) => b.addEventListener('click', () => closeScreen()
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !openSheet && openScreenId) closeScreen(); });
 
 /* ---------- add friends ---------- */
-const friendIds = new Set(['maya', 'jordan', 'ari', 'eli', 'riley']);
+const friendIds = new Set(['maya', 'jordan', 'harriet', 'eli', 'riley']);
 const directory = [
   { id: 'nora', name: 'Nora Patel', handle: 'norap', why: 'Also likes Frank Ocean', color: '#6B8F78', rec: true },
   { id: 'dev', name: 'Dev Malhotra', handle: 'devm', why: '2 mutual friends', color: '#8C78BF', rec: true },
@@ -457,7 +457,7 @@ const directory = [
   { id: 'jules', name: 'Jules Park', handle: 'julesp', why: 'Commented on Maya’s take', color: '#54739E' },
   { id: 'maya', name: 'Maya Chen', handle: 'mayac', photo: 'assets/maya.png' },
   { id: 'jordan', name: 'Jordan Lee', handle: 'jordanl', photo: 'assets/jordan.png' },
-  { id: 'ari', name: 'Ari Moreno', handle: 'arim', glow: 'glow-red' },
+  { id: 'harriet', name: 'Harriet Cole', handle: 'harrietc', glow: 'glow-red' },
   { id: 'eli', name: 'Eli Park', handle: 'elip', glow: 'glow-blue' },
   { id: 'riley', name: 'Riley Tran', handle: 'rileyt', glow: 'glow-green' },
 ];
@@ -508,7 +508,7 @@ $('#friendsScreen').addEventListener('click', async (e) => {
 const notifs = [
   { id: 'n1', fresh: true, kind: 'request', who: { name: 'Nora Patel', color: '#6B8F78', initial: 'N' }, pid: 'nora', time: '12m', unread: true },
   { id: 'n2', fresh: true, kind: 'comment', who: people.jules, text: 'commented on <b>Maya’s take</b>', quote: 'the Beyoncé backing vocal point is so real', post: 'maya', time: '1h', unread: true },
-  { id: 'n3', fresh: true, kind: 'like', who: people.ari, text: 'and 11 others liked <b>Maya’s take</b>', post: 'maya', likeOnly: true, time: '2h', unread: true },
+  { id: 'n3', fresh: true, kind: 'like', who: people.harriet, text: 'and 11 others liked <b>Maya’s take</b>', post: 'maya', likeOnly: true, time: '2h', unread: true },
   { id: 'n7', fresh: true, kind: 'queue', who: people.jules, text: 'is listening to <b>the second record</b>', time: 'Now', unread: true, listen: true },
   { id: 'n4', kind: 'share', who: people.eli, text: 'shared your take on <b>“A song that reminds you of home”</b>', time: 'Yesterday' },
   { id: 'n5', kind: 'queue', who: people.jordan, text: 'queued your song', quote: 'Pink Moon · Nick Drake', time: 'Yesterday' },

@@ -851,6 +851,6 @@ html[data-font="inter"] { --f: 'Inter', system-ui, sans-serif; --fd: 'Inter', sy
 
 /* Listening Rooms title on the same baseline as Today and Discover (y 129) */
 .v-rooms .top { gap: 14px; }
-/* the live count and carousel dots sit 15px higher, closer to the raised title */
-.v-rooms .stagechip { top: 181px; }
-.v-rooms .dots { top: 189.5px; }
+/* the live count sits 15px under the title's lowest letter (the g of "Listening", y 138); dots centred on it */
+.v-rooms .stagechip { top: 153px; }
+.v-rooms .dots { top: 161.5px; }

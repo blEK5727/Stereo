@@ -230,7 +230,7 @@ const S = {
         <div class="dots" role="tablist" aria-label="Featured rooms">${SPOT.map(([k], i) => `<button role="tab" aria-selected="${i === spot}" class="${i === spot ? 'on' : ''}" ${act('rooms.stage.dot' + (i + 1), 'spot', i, i ? 'rooms?p=' + i : 'rooms')} aria-label="${esc(R[k].n)}"></button>`).join('')}</div>
       </section>
       ${s ? `<section class="sheet open searching"><div class="scroll" data-scroll="rooms.search">${search()}</div></section>`
-      : `<section class="sheet ${x ? 'open' : ''}" ${sheetAttrs(rq(f, false), rq(f, true), 478, 64)}>
+      : `<section class="sheet ${x ? 'open' : ''}" ${sheetAttrs(rq(f, false), rq(f, true), 508, 64)}>
         ${handle('rooms.sheet.handle', x)}
         <div class="scroll" data-scroll="rooms.sheet">
         <button class="field searchbar" ${go('rooms.search', 'rooms?s=1', 'search', 'Search albums, artists or genres')}>${ic('search', 19)}<span>Search albums, artists or genres</span></button>
